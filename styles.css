@@ -1,0 +1,205 @@
+/* 基础重置与字体设定 */
+:root {
+    --color-rice-paper: #f2ece5;
+    --color-ink: #282522;
+    --color-ink-light: #524f4c;
+    --color-bamboo: #5a6f5e;
+    --color-stamp-red: #8c4b38;
+    --color-border: #d4cbb8;
+    
+    --font-classical: "KaiTi", "STKaiti", "BiauKai", "Songti SC", "STZhongsong", serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-classical);
+    background-color: var(--color-ink);
+    color: var(--color-ink);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 主容器：模拟画轴展开 */
+.app-container {
+    display: flex;
+    width: 90vw;
+    max-width: 1200px;
+    height: 85vh;
+    background-color: var(--color-rice-paper);
+    background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>');
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 2px solid var(--color-ink-light);
+}
+
+/* 左侧边栏：侧写与人物介绍 */
+.sidebar {
+    width: 300px;
+    border-right: 1px dashed var(--color-border);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(to right, rgba(255,255,255,0.2), transparent);
+}
+
+.profile-card {
+    text-align: center;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--color-bamboo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    color: var(--color-bamboo);
+    margin: 0 auto 20px;
+    /* 模拟印章效果 */
+    background-color: rgba(90, 111, 94, 0.1);
+}
+
+.name {
+    font-size: 32px;
+    font-weight: normal;
+    letter-spacing: 4px;
+    margin-bottom: 5px;
+}
+
+.title {
+    font-size: 16px;
+    color: var(--color-stamp-red);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.divider {
+    width: 2px;
+    height: 60px;
+    background-color: var(--color-border);
+    margin: 0 auto 20px;
+}
+
+.intro {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--color-ink-light);
+    writing-mode: vertical-rl; /* 垂直排版体现古典韵味 */
+    text-orientation: upright;
+    margin: 0 auto;
+    height: 200px;
+}
+
+/* 右侧聊天区 */
+.chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.chat-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px dashed var(--color-border);
+}
+
+.chat-header h3 {
+    font-weight: normal;
+    color: var(--color-ink-light);
+    letter-spacing: 3px;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message {
+    display: flex;
+    max-width: 70%;
+}
+
+.ai-message {
+    align-self: flex-start;
+}
+
+.user-message {
+    align-self: flex-end;
+}
+
+.bubble {
+    padding: 15px 20px;
+    border: 1px solid var(--color-border);
+    font-size: 18px;
+    line-height: 1.6;
+    border-radius: 4px;
+    position: relative;
+}
+
+.ai-message .bubble {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-left: 3px solid var(--color-bamboo);
+}
+
+.user-message .bubble {
+    background-color: rgba(140, 75, 56, 0.05);
+    border-right: 3px solid var(--color-stamp-red);
+    color: var(--color-ink);
+}
+
+/* 输入区 */
+.input-area {
+    padding: 20px 30px;
+    border-top: 1px dashed var(--color-border);
+    display: flex;
+    gap: 15px;
+}
+
+input[type="text"] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--color-ink-light);
+    padding: 10px;
+    font-family: inherit;
+    font-size: 18px;
+    color: var(--color-ink);
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+    border-bottom-color: var(--color-bamboo);
+}
+
+button {
+    background-color: transparent;
+    border: 1px solid var(--color-stamp-red);
+    color: var(--color-stamp-red);
+    padding: 10px 25px;
+    font-family: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 2px;
+}
+
+button:hover {
+    background-color: var(--color-stamp-red);
+    color: var(--color-rice-paper);
+}
